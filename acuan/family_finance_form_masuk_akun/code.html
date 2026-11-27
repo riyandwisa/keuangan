@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Finance - Form Masuk Akun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2D6A4F',
+        'success': '#2E7D32',
+        'danger': '#D32F2F',
+        'warning': '#ED6C02',
+        'neutral-bg': '#F6F8F6',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F8F6',
+        'light-on-surface': '#1A201C',
+        'dark-primary': '#74C69D',
+        'dark-on-primary': '#081C15',
+        'dark-surface': '#0D1B14',
+        'dark-on-surface': '#E8F0EC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Wix+Madefor+Display:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-neutral-bg text-light-on-surface font-body min-h-[884px] antialiased flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Container / Shell (390px iPhone width) -->
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-neutral-bg flex flex-col justify-between relative px-6 py-4 shadow-2xl overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Top Area: Status Bar & Back Button -->
+    <header class="pt-2">
+      <!-- Status bar indicators -->
+      <div class="flex items-center justify-between text-body-sm font-semibold text-stone-700 tracking-tight pb-3">
+        <span>09:41</span>
+        <div class="flex items-center gap-1.5 text-stone-700">
+          <span class="material-symbols-outlined text-body-sm">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm">wifi</span>
+          <span class="material-symbols-outlined text-body-sm">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="flex items-center justify-between pt-1">
+        <a href="../login/Login.html" class="w-9 h-9 rounded-full bg-white border border-stone-200/80 flex items-center justify-center text-stone-700 hover:text-stone-900 active:scale-95 transition-all shadow-xs" aria-label="Kembali ke Layar Onboarding">
+          <span class="material-symbols-outlined text-headline-sm">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span class="text-body-sm font-bold text-accent">Single-User</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content: Login Form Card -->
+    <main class="my-auto py-4 space-y-5">
+      
+      <!-- Header Branding & Title -->
+      <div>
+        <div class="w-12 h-12 rounded-2xl bg-light-primary text-white flex items-center justify-center font-headline font-bold text-headline-sm shadow-md ring-4 ring-emerald-500/10 mb-4">
+          <span class="material-symbols-outlined text-headline-md">account_balance_wallet</span>
+        </div>
+        <h1 class="font-headline font-extrabold text-stone-900 text-headline-lg tracking-tight leading-tight">
+          Masuk Akun
+        </h1>
+        <p class="text-body-sm text-stone-600 mt-1.5">
+          Masuk ke dashboard pengelola keuangan keluarga untuk mencatat dan memantau transaksi.
+        </p>
+      </div>
+
+      <!-- Login Form Card Container -->
+      <section aria-label="Form Autentikasi" class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-xs space-y-4">
+        
+        <form onsubmit="event.preventDefault(); window.location.href=&#39;../dashboard/Dashboard.html&#39;;" class="space-y-4">
+          
+          <!-- Field 1: Username -->
+          <div>
+            <label class="block text-body-sm font-semibold text-stone-700 mb-1.5">Username Pengelola</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 text-stone-500 material-symbols-outlined text-body-lg">person</span>
+              <input type="text" value="admin_keluarga" placeholder="Masukkan username" required class="w-full pl-11 pr-4 py-3 rounded-lg bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-900 focus:bg-white focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors">
+            </div>
+          </div>
+
+          <!-- Field 2: Password -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-body-sm font-semibold text-stone-700">Kata Sandi</label>
+              <a href="#" class="text-body-sm font-medium text-accent hover:text-light-primary">Lupa Sandi?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="absolute left-3.5 text-stone-500 material-symbols-outlined text-body-lg">lock</span>
+              <input type="password" value="secret123" placeholder="Masukkan kata sandi" required class="w-full pl-11 pr-11 py-3 rounded-lg bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-900 focus:bg-white focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors">
+              <button type="button" class="absolute right-3.5 text-stone-500 hover:text-stone-800" aria-label="Sembunyikan atau lihat kata sandi">
+                <span class="material-symbols-outlined text-body-lg">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ingat Saya Checkbox -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded text-light-primary focus:ring-light-primary border-stone-300">
+              <span class="text-body-sm text-stone-700">Simpan sesi login di perangkat</span>
+            </label>
+          </div>
+
+          <!-- PRD 3.1 & 5 Info Note: Kredensial DB Seed -->
+          <div class="bg-emerald-50 border border-emerald-200/80 rounded-lg p-3 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-accent text-body-md mt-0.5">verified_user</span>
+            <div>
+              <p class="text-body-sm font-bold text-emerald-950">Akses Cepat (Akun Ter-seed)</p>
+              <p class="text-body-sm text-emerald-800 mt-0.5 leading-snug">
+                Gunakan kredensial default <span class="font-semibold text-emerald-950">admin_keluarga</span> / <span class="font-semibold text-emerald-950">secret123</span>. Token JWT akan otomatis dibuat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button type="submit" class="w-full py-3.5 rounded-full bg-light-primary text-white font-headline font-semibold text-body-md hover:bg-stone-900 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 group">
+              <span>Masuk ke Dashboard</span>
+              <span class="material-symbols-outlined text-body-md group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+      <!-- Biometric Login Shortcut -->
+      <div class="flex items-center justify-center gap-2 pt-1 text-center">
+        <button type="button" onclick="window.location.href=&#39;../dashboard/Dashboard.html&#39;;" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200 text-stone-700 hover:text-stone-900 text-body-sm font-headline font-medium shadow-xs active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-body-lg text-accent">fingerprint</span>
+          <span>Masuk dengan Sidik Jari / Face ID</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Footer Note -->
+    <footer class="text-center pt-2 pb-1">
+      <p class="text-body-sm text-stone-600">
+        Family Finance Tracker • Versi 1.0 MVP
+      </p>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

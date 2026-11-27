@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Finance - Onboarding &amp; Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2D6A4F',
+        'success': '#2E7D32',
+        'danger': '#D32F2F',
+        'warning': '#ED6C02',
+        'neutral-bg': '#F6F8F6',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F8F6',
+        'light-on-surface': '#1A201C',
+        'dark-primary': '#74C69D',
+        'dark-on-primary': '#081C15',
+        'dark-surface': '#0D1B14',
+        'dark-on-surface': '#E8F0EC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Wix+Madefor+Display:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-white font-body min-h-[884px] antialiased flex flex-col justify-between selection:bg-emerald-300 selection:text-dark-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Container / Shell (390px iPhone width) with deep pine gradient -->
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-gradient-to-b from-dark-surface via-light-primary to-dark-surface flex flex-col justify-between relative px-6 py-4 shadow-2xl overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Decorative Ambient Glows -->
+    <div class="absolute -top-20 -left-20 w-64 h-64 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- 1. Top Section: Status Bar & Progress Indicator -->
+    <header class="relative z-10 pt-2">
+      <!-- Status bar indicators -->
+      <div class="flex items-center justify-between text-body-sm font-semibold text-emerald-100/80 tracking-tight pb-4">
+        <span>09:41</span>
+        <div class="flex items-center gap-1.5 text-emerald-100/80">
+          <span class="material-symbols-outlined text-body-sm">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm">wifi</span>
+          <span class="material-symbols-outlined text-body-sm">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Step Counter & Progress Bars matching reference (01 / 03 ... Skip) -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 flex-1">
+          <span class="font-headline text-body-sm font-semibold text-emerald-200/90 tracking-wider">01 / 03</span>
+          <!-- Multi-step bar indicators -->
+          <div class="flex items-center gap-1.5 flex-1 max-w-[120px]">
+            <span class="h-1 flex-1 bg-emerald-400 rounded-full"></span>
+            <span class="h-1 flex-1 bg-white/20 rounded-full"></span>
+            <span class="h-1 flex-1 bg-white/20 rounded-full"></span>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;modal-login-drawer&#39;).classList.remove(&#39;hidden&#39;)" class="text-body-sm font-medium text-emerald-200/80 hover:text-white transition-colors">
+          Lewati
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero Typography Section (Bold headline & subtext matching reference) -->
+    <section class="relative z-10 pt-6">
+      <h1 class="font-headline text-display-lg font-bold text-white tracking-tight leading-none">
+        Kelola Uang<br>
+        <span class="text-emerald-300">Lebih Terarah</span>
+      </h1>
+      <p class="text-body-md text-emerald-100/80 mt-3 max-w-[280px] leading-relaxed">
+        Catat pemasukan, pantau pengeluaran keluarga, dan raih masa depan finansial terencana.
+      </p>
+    </section>
+
+    <!-- 3. Central 3D Visual Asset (Wallet with cards from reference) -->
+    <section class="relative z-10 flex items-center justify-center my-auto py-2">
+      <div class="relative w-64 h-64 flex items-center justify-center">
+        <!-- Soft glowing circular platform shadow -->
+        <div class="absolute inset-0 bg-emerald-500/20 rounded-full blur-2xl transform scale-90"></div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBLyGxD-qESU08RnLTLxEYqo7byn2RNIrPrmTUu9NzJ3gd1fzjVeld921gYmJY6_XV_jsMG8uPdU3-KflXK9Taz8JNRGk4Mrs8cpxgUKjjWV8l3S-qsuqV-TAj7QAwLOgNp-rIJlgYjCA9sUBWnt1_Ct5CnOvfka9ZMQ87Aax9vH7_p5zJ9UEhItFotKPHm3M5YH8rJ3_hBbuBiENxba4pCZtvaRh9ygqLXBKl4LP7jsg9qDSg4ERI" alt="Visualisasi dompet hijau mewah 3D untuk pelacak keuangan keluarga" class="relative z-10 w-full h-full object-cover rounded-2xl shadow-2xl ring-1 ring-white/10">
+      </div>
+    </section>
+
+    <!-- 4. Bottom Action Area: Get Started & Direct Login -->
+    <footer class="relative z-10 space-y-3 pb-3">
+      <!-- Primary Pill Button: Masuk / Mulai Sekarang (matching reference white pill button) -->
+      <a href="../login-form/LoginForm.html" class="w-full py-4 rounded-full bg-white text-light-primary font-headline font-bold text-body-md hover:bg-emerald-50 active:scale-95 transition-all shadow-xl flex items-center justify-center gap-2 group text-center">
+        <span>Masuk ke Akun</span>
+        <span class="material-symbols-outlined text-body-md group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+
+      <!-- Subtext / Direct Access info -->
+      <div class="text-center">
+        <p class="text-body-sm text-emerald-200/70">
+          Akses Khusus Pengelola Keuangan Keluarga (Single User)
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==================== MODAL DRAWER: LOGIN SINGLE-USER (PRD 3.1) ==================== -->
+    <div id="modal-login-drawer" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="login-drawer-title">
+      <div class="w-full max-w-[390px] bg-white text-stone-900 rounded-t-2xl p-6 shadow-2xl space-y-4 max-h-[751px] overflow-y-auto" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        
+        <!-- Header Modal -->
+        <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+          <div>
+            <h2 id="login-drawer-title" class="font-headline font-bold text-stone-900 text-body-lg">Masuk Akun Pengelola</h2>
+            <p class="text-body-sm text-stone-600 mt-0.5">Autentikasi Single-User (PRD 3.1)</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;modal-login-drawer&#39;).classList.add(&#39;hidden&#39;)" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center" aria-label="Tutup form login">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <!-- Form Login (PRD 3.1: Username & Password) -->
+        <form onsubmit="event.preventDefault(); window.location.href=&#39;../dashboard/Dashboard.html&#39;;" class="space-y-3.5 pt-1">
+          
+          <div>
+            <label class="block text-body-sm font-semibold text-stone-700 mb-1">Username</label>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-stone-500 material-symbols-outlined text-body-md">person</span>
+              <input type="text" value="admin_keluarga" placeholder="Masukkan username" required class="w-full pl-10 pr-4 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-900 focus:bg-white focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-body-sm font-semibold text-stone-700">Kata Sandi</label>
+              <a href="#" class="text-body-sm font-medium text-accent hover:text-light-primary">Lupa Sandi?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 text-stone-500 material-symbols-outlined text-body-md">lock</span>
+              <input type="password" value="secret123" placeholder="Masukkan password" required class="w-full pl-10 pr-10 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-900 focus:bg-white focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" class="absolute right-3 text-stone-500 hover:text-stone-800" aria-label="Lihat kata sandi">
+                <span class="material-symbols-outlined text-body-md">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Seed Credential Info Box (PRD 3.1: Kredensial di-seed langsung ke database) -->
+          <div class="bg-emerald-50 border border-emerald-200/80 rounded-lg p-2.5 flex items-start gap-2">
+            <span class="material-symbols-outlined text-accent text-body-sm mt-0.5">info</span>
+            <p class="text-body-sm text-emerald-950 leading-tight">
+              Akun default telah di-seed: <strong class="font-bold">admin_keluarga</strong>. JWT Session akan aktif otomatis.
+            </p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2 space-y-2">
+            <button type="submit" class="w-full py-3.5 rounded-full bg-light-primary text-white font-headline font-semibold text-body-md hover:bg-stone-900 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Masuk ke Dashboard</span>
+              <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+            </button>
+
+            <button type="button" onclick="document.getElementById(&#39;modal-login-drawer&#39;).classList.add(&#39;hidden&#39;)" class="w-full py-2 text-center text-body-sm font-medium text-stone-600 hover:text-stone-900">
+              Kembali
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Finance - Pengaturan Akun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2D6A4F',
+        'success': '#2E7D32',
+        'danger': '#D32F2F',
+        'warning': '#ED6C02',
+        'neutral-bg': '#F6F8F6',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F8F6',
+        'light-on-surface': '#1A201C',
+        'dark-primary': '#74C69D',
+        'dark-on-primary': '#081C15',
+        'dark-surface': '#0D1B14',
+        'dark-on-surface': '#E8F0EC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Wix+Madefor+Display:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-neutral-bg text-light-on-surface font-body min-h-[884px] antialiased flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Container / Shell (390px iPhone width) -->
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-neutral-bg flex flex-col relative pb-28 shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Top Status Bar & App Header -->
+    <header class="pt-3 px-5 pb-3 bg-transparent">
+      <!-- iOS style status indicators -->
+      <div class="flex items-center justify-between text-body-sm font-semibold text-stone-700 tracking-tight pb-3">
+        <span>09:41</span>
+        <div class="flex items-center gap-1.5 text-stone-700">
+          <span class="material-symbols-outlined text-body-sm">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm">wifi</span>
+          <span class="material-symbols-outlined text-body-sm">battery_full</span>
+        </div>
+      </div>
+
+      <!-- Navigation Header -->
+      <div class="flex items-center justify-between pt-1">
+        <a href="../dashboard/Dashboard.html" class="w-9 h-9 rounded-full bg-white border border-stone-200/80 flex items-center justify-center text-stone-700 hover:text-stone-900 active:scale-95 transition-all shadow-xs" aria-label="Kembali ke Beranda">
+          <span class="material-symbols-outlined text-headline-sm">arrow_back</span>
+        </a>
+        <h1 class="font-headline font-bold text-stone-900 text-body-lg">Pengaturan Akun</h1>
+        <div class="w-9 h-9"></div> <!-- spacer -->
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="px-5 space-y-4">
+      
+      <!-- 1. Single-User Profile Card (PRD 2 & 3.1) -->
+      <section aria-labelledby="profil-pengguna" class="bg-white rounded-xl p-5 border border-stone-200/80 shadow-xs flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline font-extrabold text-headline-md ring-4 ring-emerald-500/10">
+          KF
+        </div>
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <h2 id="profil-pengguna" class="font-headline font-bold text-stone-900 text-body-lg">Kepala Keluarga</h2>
+            <span class="text-body-sm font-bold text-accent bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              Admin
+            </span>
+          </div>
+          <p class="text-body-sm text-stone-600 mt-0.5">admin@keluarga.local</p>
+          <p class="text-body-sm text-stone-500 mt-0.5">Sesi Login: Aktif (JWT Token)</p>
+        </div>
+      </section>
+
+      <!-- 2. Pengaturan Kredensial & Keamanan (PRD 3.1: Username & Password) -->
+      <section aria-labelledby="keamanan-akun" class="bg-white rounded-xl p-4 border border-stone-200/80 shadow-xs space-y-3">
+        <h3 id="keamanan-akun" class="font-headline font-bold text-stone-900 text-body-md">Keamanan &amp; Kredensial</h3>
+        
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 mb-1">Username Admin</label>
+          <input type="text" value="admin_keluarga" class="w-full px-3.5 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-800 focus:bg-white focus:border-light-primary">
+        </div>
+
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 mb-1">Ubah Kata Sandi</label>
+          <input type="password" value="••••••••••••" placeholder="Masukkan kata sandi baru" class="w-full px-3.5 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm text-stone-800 focus:bg-white focus:border-light-primary">
+          <span class="block text-body-sm text-stone-600 mt-1">Gunakan minimal 8 karakter dengan kombinasi angka</span>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" class="w-full py-4 rounded-full bg-black text-white font-headline font-bold text-body-sm shadow-sm">
+            Simpan Perubahan Akun
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Kelola Kategori Transaksi (PRD 3.2 & 5: Tabel categories) -->
+      <section aria-labelledby="kelola-kategori" class="bg-white rounded-xl p-4 border border-stone-200/80 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="kelola-kategori" class="font-headline font-bold text-stone-900 text-body-md">Kelola Kategori</h3>
+          <button type="button" class="text-body-sm font-bold text-accent hover:text-light-primary flex items-center gap-0.5">
+            <span class="material-symbols-outlined text-body-sm">add</span>
+            <span>Tambah</span>
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <!-- Cat Item 1 -->
+          <div class="flex items-center justify-between p-2 rounded-md bg-stone-50 border border-stone-200/70">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-md">shopping_cart</span>
+              </span>
+              <div>
+                <p class="font-headline text-body-sm font-semibold text-stone-900">Belanja Dapur</p>
+                <p class="text-body-sm text-stone-600">Pengeluaran</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Edit Kategori Dapur" class="text-stone-500 hover:text-stone-800">
+              <span class="material-symbols-outlined text-body-md">edit</span>
+            </button>
+          </div>
+
+          <!-- Cat Item 2 -->
+          <div class="flex items-center justify-between p-2 rounded-md bg-stone-50 border border-stone-200/70">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-md">bolt</span>
+              </span>
+              <div>
+                <p class="font-headline text-body-sm font-semibold text-stone-900">Listrik &amp; Air</p>
+                <p class="text-body-sm text-stone-600">Pengeluaran</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Edit Kategori Listrik" class="text-stone-500 hover:text-stone-800">
+              <span class="material-symbols-outlined text-body-md">edit</span>
+            </button>
+          </div>
+
+          <!-- Cat Item 3 -->
+          <div class="flex items-center justify-between p-2 rounded-md bg-stone-50 border border-stone-200/70">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-emerald-100 text-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-md">payments</span>
+              </span>
+              <div>
+                <p class="font-headline text-body-sm font-semibold text-stone-900">Gaji Bulanan</p>
+                <p class="text-body-sm text-stone-600">Pemasukan</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Edit Kategori Gaji" class="text-stone-500 hover:text-stone-800">
+              <span class="material-symbols-outlined text-body-md">edit</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Tombol Logout (PRD 3.1: Hapus JWT Token) -->
+      <section aria-label="Keluar Aplikasi" class="pt-1">
+        <button type="button" class="w-full py-3 rounded-full bg-white border border-rose-200 text-danger font-headline font-semibold text-body-sm hover:bg-rose-50 active:scale-95 transition-all shadow-xs flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-body-md">logout</span>
+          <span>Keluar dari Aplikasi (Logout)</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Matching shell group) -->
+    <nav aria-label="Menu Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white/95 backdrop-blur-md border-t border-stone-200/80 px-6 py-2.5 flex items-center justify-between z-30 shadow-lg">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">home</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Beranda</span>
+      </a>
+
+      <a href="../laporan-keuangan/LaporanKeuangan.html" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">bar_chart</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Analisis</span>
+      </a>
+
+      <!-- Center Floating Plus Action: Tambah Cepat -->
+      <a href="../transaksi-baru/TransaksiBaru.html" aria-label="Catat Transaksi" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-lg ring-4 ring-neutral-bg hover:bg-stone-900 active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-headline-sm">add</span>
+      </a>
+
+      <a href="#" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">receipt_long</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Riwayat</span>
+      </a>
+
+      <!-- Nav 5: Active (Profil/Pengaturan Akun) -->
+      <a href="../pengaturan-akun/PengaturanAkun.html" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm font-bold">person</span>
+        </div>
+        <span class="font-headline text-body-sm font-bold">Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Finance - Dashboard Utama</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2D6A4F',
+        'success': '#2E7D32',
+        'danger': '#D32F2F',
+        'warning': '#ED6C02',
+        'neutral-bg': '#F6F8F6',
+        'light-primary': '#12372A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F6F8F6',
+        'light-on-surface': '#1A201C',
+        'dark-primary': '#74C69D',
+        'dark-on-primary': '#081C15',
+        'dark-surface': '#0D1B14',
+        'dark-on-surface': '#E8F0EC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Wix+Madefor+Display:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-neutral-bg text-light-on-surface font-body min-h-[884px] antialiased flex flex-col justify-between selection:bg-emerald-100 selection:text-emerald-900" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Container / Shell (390px iPhone width) -->
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] bg-neutral-bg flex flex-col relative pb-28 shadow-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    
+    <!-- Top Status Bar & App Header -->
+    <header class="pt-3 px-5 pb-3 bg-transparent">
+      <!-- iOS style time & status indicators -->
+      <div class="flex items-center justify-between text-body-sm font-semibold text-stone-700 tracking-tight pb-3">
+        <span>09:41</span>
+        <div class="flex items-center gap-1.5 text-stone-700">
+          <span class="material-symbols-outlined text-body-sm">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm">wifi</span>
+          <span class="material-symbols-outlined text-body-sm">battery_full</span>
+        </div>
+      </div>
+
+      <!-- User Greeting & Quick Actions -->
+      <div class="flex items-center justify-between pt-1">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline font-bold text-body-md shadow-sm ring-2 ring-emerald-500/20">
+            KF
+          </div>
+          <div>
+            <p class="text-body-sm text-stone-600 font-medium">Selamat pagi,</p>
+            <h1 class="font-headline font-bold text-stone-900 text-body-lg leading-tight">Keuangan Keluarga</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Cari Transaksi" class="w-9 h-9 rounded-full bg-white border border-stone-200/80 flex items-center justify-center text-stone-700 hover:text-stone-900 active:scale-95 transition-all shadow-xs">
+            <span class="material-symbols-outlined text-headline-sm">search</span>
+          </button>
+          <button type="button" aria-label="Notifikasi Pengingat" class="w-9 h-9 rounded-full bg-white border border-stone-200/80 flex items-center justify-center text-stone-700 hover:text-stone-900 active:scale-95 transition-all shadow-xs relative">
+            <span class="material-symbols-outlined text-headline-sm">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="px-5 space-y-4">
+      
+      <!-- 1. Hero Balance Card (Pine Dark aesthetic inspired by reference) -->
+      <section aria-labelledby="saldo-keluarga">
+        <article class="bg-light-primary text-light-on-primary rounded-xl p-5 shadow-lg relative overflow-hidden">
+          <!-- Subtle decorative graphic accent -->
+          <div class="absolute -right-12 -bottom-12 w-40 h-40 bg-emerald-600/15 rounded-full blur-2xl pointer-events-none"></div>
+
+          <!-- Top Row of Card -->
+          <div class="flex items-center justify-between mb-3 relative z-10">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-emerald-100 text-body-sm font-medium">
+              <span class="material-symbols-outlined text-body-sm">account_balance_wallet</span>
+              <span id="saldo-keluarga">Sisa Saldo Kas</span>
+              <button type="button" class="ml-1 text-white/80 hover:text-white" aria-label="Sembunyikan Saldo">
+                <span class="material-symbols-outlined text-body-sm">visibility</span>
+              </button>
+            </div>
+
+            <!-- Month Indicator -->
+            <span class="text-body-sm font-medium text-emerald-200 uppercase tracking-wider">Nov 2026</span>
+          </div>
+
+          <!-- Main Amount Display -->
+          <div class="mb-4 relative z-10">
+            <div class="font-headline text-display-lg-mobile font-extrabold tracking-tight text-white flex items-baseline gap-1">
+              <span class="text-headline-md font-bold text-emerald-300">Rp</span>
+              <span>14.850.000</span>
+            </div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <span class="inline-flex items-center gap-0.5 text-body-sm font-medium text-emerald-300 bg-emerald-950/70 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                <span class="material-symbols-outlined text-body-sm">trending_up</span> +8.4%
+              </span>
+              <span class="text-body-sm text-stone-300">vs bulan lalu</span>
+            </div>
+          </div>
+
+          <!-- Quick Flow Breakdown inside Card -->
+          <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-3 text-body-sm relative z-10">
+            <div>
+              <p class="text-stone-300 text-body-sm">Pemasukan Bulan Ini</p>
+              <p class="font-headline font-bold text-white text-body-md mt-0.5 text-emerald-300">+Rp 22.500.000</p>
+            </div>
+            <div class="border-l border-white/10 pl-3">
+              <p class="text-stone-300 text-body-sm">Pengeluaran Bulan Ini</p>
+              <p class="font-headline font-bold text-white text-body-md mt-0.5 text-rose-300">-Rp 7.650.000</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Four Quick Action Circular Buttons (Style matching reference) -->
+      <section aria-label="Menu Aksi Cepat" class="grid grid-cols-4 gap-2 pt-1">
+        <!-- Action 1: Catat Transaksi (Primary Modal trigger) -->
+        <button type="button" onclick="document.getElementById(&#39;modal-tambah-transaksi&#39;).classList.remove(&#39;hidden&#39;)" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm group-active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-headline-md">add</span>
+          </div>
+          <span class="font-headline text-body-sm font-semibold text-stone-800">Catat</span>
+        </button>
+
+        <!-- Action 2: Ekspor Laporan (PRD 3.4) -->
+        <button type="button" onclick="document.getElementById(&#39;modal-export&#39;).classList.remove(&#39;hidden&#39;)" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-white border border-stone-200/90 text-stone-700 flex items-center justify-center shadow-xs group-active:scale-95 transition-all hover:bg-stone-50">
+            <span class="material-symbols-outlined text-headline-sm text-accent">file_download</span>
+          </div>
+          <span class="font-headline text-body-sm font-semibold text-stone-800">Export</span>
+        </button>
+
+        <!-- Action 3: Pengeluaran Hari Ini (PRD 3.3) -->
+        <button type="button" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-white border border-stone-200/90 text-stone-700 flex items-center justify-center shadow-xs group-active:scale-95 transition-all hover:bg-stone-50">
+            <span class="material-symbols-outlined text-headline-sm text-stone-700">today</span>
+          </div>
+          <span class="font-headline text-body-sm font-semibold text-stone-800">Harian</span>
+        </button>
+
+        <!-- Action 4: Kategori (PRD 3.2) -->
+        <button type="button" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-12 h-12 rounded-full bg-white border border-stone-200/90 text-stone-700 flex items-center justify-center shadow-xs group-active:scale-95 transition-all hover:bg-stone-50">
+            <span class="material-symbols-outlined text-headline-sm text-stone-700">category</span>
+          </div>
+          <span class="font-headline text-body-sm font-semibold text-stone-800">Kategori</span>
+        </button>
+      </section>
+
+      <!-- 3. Daily Expense Trend Chart (PRD 3.3: Grafik Pengeluaran Harian & Style Reference) -->
+      <section aria-labelledby="chart-pengeluaran" class="bg-white rounded-lg p-4 border border-stone-200/80 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 id="chart-pengeluaran" class="font-headline font-bold text-stone-900 text-body-md">Tren Pengeluaran Harian</h2>
+            <p class="text-body-sm text-stone-600">Pantau hari belanja tinggi bulan ini</p>
+          </div>
+          <!-- Today highlight badge with compliant contrast -->
+          <div class="text-right">
+            <span class="text-body-sm text-stone-600 block uppercase font-bold">Hari Ini</span>
+            <span class="font-headline font-bold text-body-md text-danger">Rp 350.000</span>
+          </div>
+        </div>
+
+        <!-- Bar Chart Visualisation (Daily Nov 13 - Nov 19) -->
+        <div class="pt-2">
+          <!-- Active tooltip simulation for today -->
+          <div class="flex justify-end pr-8 mb-1">
+            <div class="bg-light-primary text-light-on-primary px-2 py-0.5 rounded text-body-sm font-bold shadow-xs">
+              Rp 350k (Hari ini)
+            </div>
+          </div>
+
+          <div class="h-28 flex items-end justify-between gap-2 px-1 border-b border-stone-100 pb-2">
+            <!-- Day 1: Kam 13 -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-300 rounded-t-sm" style="height: 38px;"></div>
+              <span class="text-body-sm text-stone-600 font-medium">13</span>
+            </div>
+            <!-- Day 2: Jum 14 -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-300 rounded-t-sm" style="height: 52px;"></div>
+              <span class="text-body-sm text-stone-600 font-medium">14</span>
+            </div>
+            <!-- Day 3: Sab 15 (Weekend spike) -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-400 rounded-t-sm" style="height: 80px;"></div>
+              <span class="text-body-sm text-stone-700 font-bold">15</span>
+            </div>
+            <!-- Day 4: Min 16 -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-300 rounded-t-sm" style="height: 44px;"></div>
+              <span class="text-body-sm text-stone-600 font-medium">16</span>
+            </div>
+            <!-- Day 5: Sen 17 -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-300 rounded-t-sm" style="height: 30px;"></div>
+              <span class="text-body-sm text-stone-600 font-medium">17</span>
+            </div>
+            <!-- Day 6: Sel 18 -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-stone-300 rounded-t-sm" style="height: 60px;"></div>
+              <span class="text-body-sm text-stone-600 font-medium">18</span>
+            </div>
+            <!-- Day 7: Rab 19 (Today, Pine green highlight) -->
+            <div class="flex-1 flex flex-col items-center gap-1.5">
+              <div class="w-full max-w-[24px] bg-light-primary rounded-t-sm ring-2 ring-emerald-500/30" style="height: 70px;"></div>
+              <span class="text-body-sm text-light-primary font-bold">19</span>
+            </div>
+          </div>
+
+          <!-- Bottom Budget Status Pill (Reference inspired) -->
+          <div class="mt-3 bg-emerald-50 border border-emerald-200/80 rounded-lg p-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-sm">eco</span>
+              </span>
+              <div>
+                <p class="text-body-sm font-semibold text-emerald-950 leading-tight">Pengeluaran Terkendali</p>
+                <p class="text-body-sm text-emerald-800">12% di bawah target anggaran keluarga</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-accent text-body-sm">chevron_right</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Filter Transaksi (PRD 3.2: Filter tanggal/bulan/jenis) -->
+      <section aria-label="Filter Transaksi" class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-body-sm font-headline font-semibold shadow-xs">
+            Semua
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 hover:text-stone-900 text-body-sm font-headline font-medium">
+            Pengeluaran
+          </button>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 hover:text-stone-900 text-body-sm font-headline font-medium">
+            Pemasukan
+          </button>
+        </div>
+
+        <button type="button" class="flex-shrink-0 flex items-center gap-1 text-body-sm font-medium text-stone-700 hover:text-stone-900 px-3 py-1.5 rounded-full bg-white border border-stone-200 shadow-xs">
+          <span class="material-symbols-outlined text-body-sm">calendar_month</span>
+          <span>Bulan Ini</span>
+        </button>
+      </section>
+
+      <!-- 5. Recent Transactions List (PRD 3.3: 5-10 transaksi terakhir & style reference) -->
+      <section aria-labelledby="transaksi-terbaru" class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h2 id="transaksi-terbaru" class="font-headline font-bold text-stone-900 text-body-md">Transaksi Terbaru</h2>
+          <a href="#" class="text-body-sm font-semibold text-accent hover:text-light-primary flex items-center gap-0.5">
+            <span>Lihat Semua</span>
+            <span class="material-symbols-outlined text-body-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Transaction List Cards -->
+        <div class="bg-white rounded-lg border border-stone-200/80 p-2 divide-y divide-stone-100 shadow-xs">
+          
+          <!-- Item 1: Belanja Dapur -->
+          <div class="flex items-center justify-between p-2.5 hover:bg-stone-50/70 rounded-md transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm">shopping_cart</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-body-sm font-bold text-stone-900 leading-tight">Belanja Sayur &amp; Dapur</h3>
+                <p class="text-body-sm text-stone-600 mt-0.5">Belanja Dapur • Hari ini, 08:15</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-body-sm font-bold text-danger">-Rp 185.000</p>
+              <span class="text-body-sm text-stone-600">Pengeluaran</span>
+            </div>
+          </div>
+
+          <!-- Item 2: Listrik PLN -->
+          <div class="flex items-center justify-between p-2.5 hover:bg-stone-50/70 rounded-md transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm">bolt</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-body-sm font-bold text-stone-900 leading-tight">Token Listrik Rumah</h3>
+                <p class="text-body-sm text-stone-600 mt-0.5">Listrik/Air • Hari ini, 07:00</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-body-sm font-bold text-danger">-Rp 165.000</p>
+              <span class="text-body-sm text-stone-600">Pengeluaran</span>
+            </div>
+          </div>
+
+          <!-- Item 3: Gaji Bulanan -->
+          <div class="flex items-center justify-between p-2.5 hover:bg-stone-50/70 rounded-md transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-50 text-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm">payments</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-body-sm font-bold text-stone-900 leading-tight">Gaji Pokok Bulanan</h3>
+                <p class="text-body-sm text-stone-600 mt-0.5">Gaji • 15 Nov 2026</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-body-sm font-bold text-accent">+Rp 20.000.000</p>
+              <span class="text-body-sm text-stone-600">Pemasukan</span>
+            </div>
+          </div>
+
+          <!-- Item 4: SPP Sekolah -->
+          <div class="flex items-center justify-between p-2.5 hover:bg-stone-50/70 rounded-md transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm">school</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-body-sm font-bold text-stone-900 leading-tight">SPP &amp; Buku Kakak</h3>
+                <p class="text-body-sm text-stone-600 mt-0.5">Pendidikan • 14 Nov 2026</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-body-sm font-bold text-danger">-Rp 1.250.000</p>
+              <span class="text-body-sm text-stone-600">Pengeluaran</span>
+            </div>
+          </div>
+
+          <!-- Item 5: Bensin & Transport -->
+          <div class="flex items-center justify-between p-2.5 hover:bg-stone-50/70 rounded-md transition-colors">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-stone-100 text-stone-800 flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm">local_gas_station</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-body-sm font-bold text-stone-900 leading-tight">Isi Pertamax Mobil</h3>
+                <p class="text-body-sm text-stone-600 mt-0.5">Transportasi • 13 Nov 2026</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-headline text-body-sm font-bold text-danger">-Rp 350.000</p>
+              <span class="text-body-sm text-stone-600">Pengeluaran</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Docked matching reference) -->
+    <nav aria-label="Menu Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white/95 backdrop-blur-md border-t border-stone-200/80 px-6 py-2.5 flex items-center justify-between z-30 shadow-lg">
+      
+      <!-- Nav 1: Home (Active) -->
+      <a href="#" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm font-bold">home</span>
+        </div>
+        <span class="font-headline text-body-sm font-bold">Beranda</span>
+      </a>
+
+      <!-- Nav 2: Analytics / Laporan Harian -->
+      <a href="#" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">bar_chart</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Analisis</span>
+      </a>
+
+      <!-- Center Floating Plus Action: Tambah Cepat -->
+      <button type="button" onclick="document.getElementById(&#39;modal-tambah-transaksi&#39;).classList.remove(&#39;hidden&#39;)" aria-label="Tambah Transaksi Cepat" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-lg ring-4 ring-neutral-bg hover:bg-stone-900 active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-headline-sm">add</span>
+      </button>
+
+      <!-- Nav 3: Riwayat Transaksi -->
+      <a href="#" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">receipt_long</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Riwayat</span>
+      </a>
+
+      <!-- Nav 4: Akun / Pengaturan -->
+      <a href="#" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-stone-900">
+        <div class="w-6 h-6 flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-sm">person</span>
+        </div>
+        <span class="font-headline text-body-sm font-medium">Profil</span>
+      </a>
+    </nav>
+
+    <!-- ==================== MODAL 1: Tambah Transaksi Cepat (PRD 3.2 & 7.3) ==================== -->
+    <div id="modal-tambah-transaksi" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-transaksi-title">
+      <div class="w-full max-w-[390px] bg-white rounded-t-xl p-5 shadow-2xl space-y-4 max-h-[795px] overflow-y-auto" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+        
+        <!-- Header Sheet -->
+        <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+            <h2 id="modal-transaksi-title" class="font-headline font-bold text-stone-900 text-body-lg">Catat Transaksi</h2>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;modal-tambah-transaksi&#39;).classList.add(&#39;hidden&#39;)" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center" aria-label="Tutup popup">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <!-- Segmented Control: Pemasukan vs Pengeluaran (PRD 3.2) -->
+        <div class="grid grid-cols-2 p-1 bg-stone-100 rounded-full">
+          <button type="button" class="py-2 rounded-full font-headline text-body-sm font-bold bg-danger text-white shadow-xs">
+            Pengeluaran
+          </button>
+          <button type="button" class="py-2 rounded-full font-headline text-body-sm font-medium text-stone-700 hover:text-stone-900">
+            Pemasukan
+          </button>
+        </div>
+
+        <!-- Input Nominal (Rp) -->
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 uppercase tracking-wider mb-1">Nominal (Rp)</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 font-headline font-bold text-stone-600 text-body-lg">Rp</span>
+            <input type="text" value="350.000" placeholder="0" class="w-full pl-11 pr-4 py-3 rounded-md bg-stone-50 border border-stone-200 focus:bg-white focus:border-light-primary focus:ring-1 focus:ring-light-primary font-headline text-headline-sm font-extrabold text-stone-900">
+          </div>
+        </div>
+
+        <!-- Input Kategori & Tanggal -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-body-sm font-semibold text-stone-700 mb-1">Kategori</label>
+            <select class="w-full px-3 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-800">
+              <option selected>Belanja Dapur</option>
+              <option>Listrik / Air</option>
+              <option>Pendidikan</option>
+              <option>Transportasi</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-body-sm font-semibold text-stone-700 mb-1">Tanggal</label>
+            <input type="date" value="2026-11-19" class="w-full px-3 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm font-medium text-stone-800">
+          </div>
+        </div>
+
+        <!-- Input Deskripsi/Catatan -->
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 mb-1">Deskripsi / Catatan Singkat</label>
+          <input type="text" placeholder="Contoh: Belanja beras dan minyak di minimarket" class="w-full px-3 py-2.5 rounded-md bg-stone-50 border border-stone-200 text-body-sm text-stone-800 placeholder:text-stone-500">
+        </div>
+
+        <!-- Submit & Batal -->
+        <div class="pt-2 flex gap-3">
+          <button type="button" onclick="document.getElementById(&#39;modal-tambah-transaksi&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 py-3 rounded-full bg-stone-100 text-stone-800 font-headline font-semibold text-body-sm hover:bg-stone-200 transition-colors">
+            Batal
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;modal-tambah-transaksi&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 py-3 rounded-full bg-light-primary text-light-on-primary font-headline font-semibold text-body-sm hover:bg-stone-900 transition-colors shadow-sm">
+            Simpan Transaksi
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 2: Export Laporan (PRD 3.4 & 7.4) ==================== -->
+    <div id="modal-export" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-xs transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-export-title">
+      <div class="w-full max-w-[390px] bg-white rounded-t-xl p-5 shadow-2xl space-y-4">
+        
+        <!-- Header Sheet -->
+        <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-accent text-headline-sm">file_download</span>
+            <h2 id="modal-export-title" class="font-headline font-bold text-stone-900 text-body-lg">Export Laporan Kas</h2>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;modal-export&#39;).classList.add(&#39;hidden&#39;)" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center" aria-label="Tutup popup">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+
+        <!-- Rentang Laporan: Harian vs Bulanan -->
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 mb-1.5">Rentang Laporan</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="border-2 border-light-primary bg-emerald-50 rounded-md p-3 flex flex-col cursor-pointer">
+              <input type="radio" name="export-range" checked class="hidden">
+              <span class="font-headline text-body-sm font-bold text-light-primary">Bulanan</span>
+              <span class="text-body-sm text-stone-600 mt-0.5">Lengkap 1 bulan berjalan</span>
+            </label>
+            <label class="border border-stone-200 hover:border-stone-400 rounded-md p-3 flex flex-col cursor-pointer">
+              <input type="radio" name="export-range" class="hidden">
+              <span class="font-headline text-body-sm font-semibold text-stone-700">Harian</span>
+              <span class="text-body-sm text-stone-600 mt-0.5">Pilih tanggal spesifik</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Format File Export (PRD: Excel XLSX / CSV / PDF) -->
+        <div>
+          <label class="block text-body-sm font-semibold text-stone-700 mb-1.5">Format Berkas</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="py-2.5 px-2 rounded-md border-2 border-light-primary bg-emerald-50 text-center">
+              <span class="block font-headline text-body-sm font-bold text-light-primary">Excel (.xlsx)</span>
+              <span class="text-body-sm text-emerald-900">Rekomendasi</span>
+            </button>
+            <button type="button" class="py-2.5 px-2 rounded-md border border-stone-200 text-center hover:bg-stone-50">
+              <span class="block font-headline text-body-sm font-semibold text-stone-700">CSV</span>
+              <span class="text-body-sm text-stone-600">Tabel Data</span>
+            </button>
+            <button type="button" class="py-2.5 px-2 rounded-md border border-stone-200 text-center hover:bg-stone-50">
+              <span class="block font-headline text-body-sm font-semibold text-stone-700">PDF</span>
+              <span class="text-body-sm text-stone-600">Siap Cetak</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Unduh -->
+        <div class="pt-2 flex gap-3">
+          <button type="button" onclick="document.getElementById(&#39;modal-export&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 py-3 rounded-full bg-stone-100 text-stone-800 font-headline font-semibold text-body-sm hover:bg-stone-200 transition-colors">
+            Batal
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;modal-export&#39;).classList.add(&#39;hidden&#39;)" class="flex-1 py-3 rounded-full bg-light-primary text-light-on-primary font-headline font-semibold text-body-sm hover:bg-stone-900 transition-colors shadow-sm flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md">download</span>
+            <span>Unduh Laporan</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+</body></html>
